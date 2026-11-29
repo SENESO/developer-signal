@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- Location of the durable-execution-dotnet sources (SENESO/durable-execution-dotnet).
+         Override with -p:DurableEnginePath=... or the DurableEnginePath environment variable. -->
+    <DurableEnginePath Condition="'$(DurableEnginePath)' == ''">../durable-execution-dotnet/src</DurableEnginePath>
+  </PropertyGroup>
+</Project>
