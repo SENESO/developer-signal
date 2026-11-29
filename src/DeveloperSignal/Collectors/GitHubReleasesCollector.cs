@@ -4,7 +4,7 @@ using DeveloperSignal.Fetching;
 
 namespace DeveloperSignal.Collectors;
 
-public sealed class GitHubReleasesCollector(IFetcher fetcher, ApiGate gate)
+public sealed class GitHubReleasesCollector(IFetcher fetcher, ApiGate gate, bool skipPrereleases)
 {
     public const string Source = "github";
 
@@ -18,6 +18,10 @@ public sealed class GitHubReleasesCollector(IFetcher fetcher, ApiGate gate)
         var items = new List<RawItem>();
         foreach (var release in doc.RootElement.EnumerateArray())
         {
+            if (skipPrereleases
+                && release.TryGetProperty("prerelease", out var pre)
+                && pre.ValueKind == JsonValueKind.True)
+                continue;
             long id = release.GetProperty("id").GetInt64();
             string tag = release.TryGetProperty("tag_name", out var tagEl) ? tagEl.GetString() ?? "" : "";
             string name = release.TryGetProperty("name", out var nameEl) ? nameEl.GetString() ?? "" : "";

@@ -6,6 +6,8 @@ public sealed record AppConfig
 {
     public List<string> GitHubRepos { get; init; } = new() { "dotnet/runtime", "vercel/next.js" };
 
+    public bool GitHubSkipPrereleases { get; init; } = true;
+
     public List<string> RssFeeds { get; init; } = new()
     {
         "https://devblogs.microsoft.com/dotnet/feed/",

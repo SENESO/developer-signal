@@ -22,7 +22,9 @@ being re-implemented here.
   `collect-rss` (RSS/Atom feeds, every 3 hours). They are independent
   workflows writing to the same items table. A feed that 404s or returns
   malformed XML is recorded as an error in that feed's result and skipped;
-  the run still completes.
+  the run still completes. GitHub prereleases are skipped by default
+  (`GitHubSkipPrereleases` in appsettings.json); set it to false to
+  include them.
 - **Idempotency (step 3).** URLs are canonicalised before storage:
   scheme/host lowercased, default ports and fragments dropped, trailing
   slash removed, tracking parameters (`utm_*`, `ref`, `fbclid`, `gclid`,

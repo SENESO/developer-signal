@@ -28,7 +28,7 @@ public sealed class AppServices
         var runs = new RunRegistry(db);
         var gate = new ApiGate(config.ConcurrencyLimits, config.DefaultConcurrency);
         var hn = new HackerNewsCollector(fetcher, gate, config.HnMaxItems);
-        var github = new GitHubReleasesCollector(fetcher, gate);
+        var github = new GitHubReleasesCollector(fetcher, gate, config.GitHubSkipPrereleases);
         var rss = new RssCollector(fetcher, gate);
         var cluster = new ClusterActivity(items, stories, config.ClusterThreshold);
         var enrich = new EnrichActivity(stories, summarizer ?? new LocalStorySummarizer());
